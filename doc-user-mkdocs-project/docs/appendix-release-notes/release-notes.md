@@ -26,6 +26,7 @@ TSTool and Plugin Version Compatibility
 
 Release notes for specific versions are listed below, with repository issue number.
 
+*   [Version 1.0.6](#version-106)
 *   [Version 1.0.5](#version-105)
 *   [Version 1.0.4](#version-104)
 *   [Version 1.0.3](#version-103)
@@ -34,6 +35,12 @@ Release notes for specific versions are listed below, with repository issue numb
 *   [Version 1.0.0](#version-100)
 
 ----------
+
+## Version 1.0.6 ##
+
+**Maintenance release to ignore inactive datastreams.**
+
+*   ![change](change.png) [#11] Ignore datastreams that are inactive when reading time series.
 
 ## Version 1.0.5 ##
 
