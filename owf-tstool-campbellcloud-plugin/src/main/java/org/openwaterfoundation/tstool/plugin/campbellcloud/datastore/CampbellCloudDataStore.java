@@ -1570,6 +1570,7 @@ public class CampbellCloudDataStore extends AbstractWebServiceDataStore implemen
 
     /**
      * Read a single time series given its time series identifier.
+     * If the identifier is not unique based on initial information, ignore cases where the datastream status is 'inactive'.
      * @param tsidReq requested time series identifier.
      * The output time series may be different depending on the requested properties.
      * @param readStart start of read, will be set to 'periodStart' service parameter, can be in any time zone
@@ -1689,12 +1690,27 @@ public class CampbellCloudDataStore extends AbstractWebServiceDataStore implemen
    		// Use Campbell Cloud time series identifier parts to match a time series in the catalog:
    		// - station_no.stationparamer_no-ts_shortname
    		// - if necessary: station_no.'stationparamer_no'-'ts_shortname'
+ 		// - if more than one are matched, ignore if datastream status is 'inactive'
    		List<TimeSeriesCatalog> tscatalogReqList = TimeSeriesCatalog.findForTSIdent ( this.tscatalogList, tsidentReq );
    		if ( tscatalogReqList.size() == 0 ) {
    			// Did not match any time series.
    			throw new RuntimeException ( "No time series catalog found matching TSID = \"" + tsidentReq + "\" in " + this.tscatalogList.size() + " tscatalog.");
    		}
    		else if ( tscatalogReqList.size() > 1 ) {
+   			// Matched more than one time series so identifier information is not unique:
+   			// - this can occur, for example, if an Aspen 10 asset was replaced and the old and new are in the database
+   			// - delete any where datastream status is 'inactive'
+   			for ( int icatalog = tscatalogReqList.size() - 1; icatalog >= 0; icatalog-- ) {
+   				TimeSeriesCatalog tscatalog2 = tscatalogReqList.get(icatalog);
+   				String datastreamStatus = tscatalog2.getDatastreamStatus();
+   				if ( (datastreamStatus != null) && ! datastreamStatus.isEmpty() && datastreamStatus.equals("inactive") ) {
+   					// The datastream is inactive so remove from the list.
+   					tscatalogReqList.remove(icatalog);
+   				}
+   			}
+   		}
+   		// Check the size again after possible adjustments.
+   		if ( tscatalogReqList.size() > 1 ) {
    			// Matched more than one time series so identifier information is not unique.
    			boolean dev = false;
    			if ( dev ) {
