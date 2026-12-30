@@ -1235,6 +1235,7 @@ public class CampbellONDataStore extends AbstractWebServiceDataStore implements 
 				throw new RuntimeException(e);
 			}
 			// Log the header objects.
+			/*
 			if ( debug ) {
 				Map<String,List<String>> responseHeaderMap = urlResponse.getResponseHeaders();
 				for (Map.Entry<String, List<String>> entry : responseHeaderMap.entrySet()) {
@@ -1243,6 +1244,7 @@ public class CampbellONDataStore extends AbstractWebServiceDataStore implements 
 			    	Message.printStatus(2, routine, "Reponse header " + name + ": " + values);
 				}
 			}
+			*/
 			if ( urlResponse.hadError() ) {
 				// TODO smalers 2020-06-12 would be nice to not catch this immediately.
 				throw new RuntimeException ( "Reading URL returned error (code=" + urlResponse.getResponseCode()

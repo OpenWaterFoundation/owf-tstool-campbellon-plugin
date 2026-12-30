@@ -13,7 +13,7 @@ The CampbellON API replaces the older and similar Campbell Cloud API.
 This documentation has been updated for:
 
 *   TSTool version 15.4.0
-*   TSTool CampbellON plugin version 2.0.0
+*   TSTool CampbellON plugin version 2.0.1
 
 **TSTool 15.0.0 or later is required for this version of the plugin due to Java being updated to version 11.**
 
