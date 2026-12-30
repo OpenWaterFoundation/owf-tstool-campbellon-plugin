@@ -26,7 +26,8 @@ TSTool and Plugin Version Compatibility
 
 Release notes for specific versions are listed below, with repository issue number.
 
-*   [Version 2.0.6](#version-200) - transition to CampbellON
+*   [Version 2.0.1](#version-201)
+*   [Version 2.0.0](#version-200) - transition to CampbellON
 *   [Version 1.0.6](#version-106) - last Campbell Cloud version
 *   [Version 1.0.5](#version-105)
 *   [Version 1.0.4](#version-104)
@@ -36,6 +37,13 @@ Release notes for specific versions are listed below, with repository issue numb
 *   [Version 1.0.0](#version-100)
 
 ----------
+
+## Version 2.0.1 ##
+
+**Maintenance release to ensure compatibility with TSTool 15.0.0.**
+
+*   ![change](change.png) [#13] Remove changes that depended on TSTool 15.4.0,
+    to allow use of the new plugin with older versions of TSTool.
 
 ## Version 2.0.0 ##
 
