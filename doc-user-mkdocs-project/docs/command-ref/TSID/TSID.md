@@ -1,4 +1,4 @@
-# TSTool / Command / TSID for Campbell Cloud #
+# TSTool / Command / TSID for CampbellON #
 
 *   [Overview](#overview)
 *   [Command Editor](#command-editor)
@@ -11,15 +11,15 @@
 
 ## Overview ##
 
-The TSID command for Campbell Cloud causes a single time series to be read from Campbell Cloud web services using default parameters.
+The TSID command for CampbellON causes a single time series to be read from CampbellON web services using default parameters.
 A TSID command is created by copying a time series from the ***Time Series List*** in the main TSTool interface
 to the ***Commands*** area.
 TSID commands can also be created by editing the command file with a text editor.
 
-See the [Campbell Cloud Datastore Appendix](../../datastore-ref/CampbellCloud/CampbellCloud.md) for information about TSID syntax
+See the [CampbellON Datastore Appendix](../../datastore-ref/CampbellON/CampbellON.md) for information about TSID syntax
 and defaults.
 
-See also the [`ReadCampbellCloud`](../ReadCampbellCloud/ReadCampbellCloud.md) command,
+See also the [`ReadCampbellON`](../ReadCampbellON/ReadCampbellON.md) command,
 which reads one or more time series and provides parameters for control over how data are read.
 
 If the input period is not specified with the
@@ -37,18 +37,18 @@ command editor.
 
 ## Command Syntax ##
 
-See the [Campbell Cloud Datastore Appendix](../../datastore-ref/CampbellCloud/CampbellCloud.md) for information about TSID syntax.
+See the [CampbellON Datastore Appendix](../../datastore-ref/CampbellON/CampbellON.md) for information about TSID syntax.
 
 ## Examples ##
 
-See the [automated tests](https://github.com/OpenWaterFoundation/owf-tstool-campbellcloud-plugin/tree/main/test/commands/TSID/).
+See the [automated tests](https://github.com/OpenWaterFoundation/owf-tstool-campbellon-plugin/tree/main/test/commands/TSID/).
 
 ## Troubleshooting ##
 
-*   See the [`ReadCampbellCloud` command troubleshooting](../ReadCampbellCloud/ReadCampbellCloud.md#troubleshooting) documentation.
+*   See the [`ReadCampbellON` command troubleshooting](../ReadCampbellON/ReadCampbellON.md#troubleshooting) documentation.
 
 ## See Also ##
 
-*   [`ReadCampbellCloud`](../ReadCampbellCloud/ReadCampbellCloud.md) command for full control reading Campbell Cloud time series
+*   [`ReadCampbellON`](../ReadCampbellON/ReadCampbellON.md) command for full control reading CampbellON time series
 *   [`ReadTimeSeries`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/ReadTimeSeries/ReadTimeSeries/) command - provides more flexibility than a TSID
 *   [`SetInputPeriod`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/SetInputPeriod/SetInputPeriod/) command - to set the period to read

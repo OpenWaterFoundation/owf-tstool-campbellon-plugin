@@ -1,10 +1,10 @@
 # TSTool / Examples of Use #
 
-This page provides examples for using TSTool with Campbell Cloud.
+This page provides examples for using TSTool with CampbellON.
 See also the examples provided in TSTool documentation.
 
 This documentation is incomplete and will be filled out as
-workflows are implemented for Campbell Cloud data processing.
+workflows are implemented for CampbellON data processing.
 
 -------------
 

@@ -107,9 +107,9 @@ echoStderr() {
 getPluginVersion() {
   local srcFile
 
-  # Maven folder structure results in duplicate 'owf-tstool-campbellcloud-plugin'?
+  # Maven folder structure results in duplicate 'owf-tstool-campbellon-plugin'.
   # TODO smalers 2022-05-19 need to enable this.
-  srcFile="${repoFolder}/owf-tstool-campbellcloud-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellcloud/PluginMeta.java"  
+  srcFile="${repoFolder}/owf-tstool-campbellon-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellon/PluginMeta.java"  
   # Get the version from the code
   # line looks like:
   #  public static final String VERSION = "1.0.0 (2022-05-27)";
@@ -310,8 +310,8 @@ fi
 # Set --dryrun to test before actually doing.
 dryrun=""
 #dryrun="--dryrun"
-s3VersionFolder="s3://software.openwaterfoundation.org/tstool-campbellcloud-plugin/${pluginVersion}/doc-user"
-s3LatestFolder="s3://software.openwaterfoundation.org/tstool-campbellcloud-plugin/latest/doc-user"
+s3VersionFolder="s3://software.openwaterfoundation.org/tstool-campbellon-plugin/${pluginVersion}/doc-user"
+s3LatestFolder="s3://software.openwaterfoundation.org/tstool-campbellon-plugin/latest/doc-user"
 
 if [ "$1" == "" ]; then
   echo ""
@@ -368,7 +368,7 @@ if [ -n "${pluginVersion}" ]; then
     logInfo "Found CloudFront distribution ID: ${cloudFrontDistributionId}"
   fi
   logInfo "Invalidating files so that CloudFront will make new files available..."
-  ${awsExe} cloudfront create-invalidation --distribution-id ${cloudFrontDistributionId} --paths "/tstool-campbellcloud-plugin/${pluginVersion}/doc-user/*" --output json --profile "${awsProfile}" | tee ${tmpFile}
+  ${awsExe} cloudfront create-invalidation --distribution-id ${cloudFrontDistributionId} --paths "/tstool-campbellon-plugin/${pluginVersion}/doc-user/*" --output json --profile "${awsProfile}" | tee ${tmpFile}
   errorCode=${PIPESTATUS[0]}
   if [ $errorCode -ne 0 ]; then
     logError " "
@@ -416,9 +416,9 @@ if [ "${answer}" = "y" ]; then
   if [ "${operatingSystem}" = "mingw" ]; then
     # The following is needed to avoid MinGW mangling the paths, just in case a path without * is used:
     # - tried to use a variable for the prefix but that did not work
-    MSYS_NO_PATHCONV=1 ${awsExe} cloudfront create-invalidation --distribution-id ${cloudFrontDistributionId} --paths "/tstool-campbellcloud-plugin/latest/doc-user/*" --output json --profile "${awsProfile}" | tee ${tmpFile}
+    MSYS_NO_PATHCONV=1 ${awsExe} cloudfront create-invalidation --distribution-id ${cloudFrontDistributionId} --paths "/tstool-campbellon-plugin/latest/doc-user/*" --output json --profile "${awsProfile}" | tee ${tmpFile}
   else
-    ${awsExe} cloudfront create-invalidation --distribution-id ${cloudFrontDistributionId} --paths "/tstool-campbellcloud-plugin/latest/doc-user/*" --output json --profile "${awsProfile}" | tee ${tmpFile}
+    ${awsExe} cloudfront create-invalidation --distribution-id ${cloudFrontDistributionId} --paths "/tstool-campbellon-plugin/latest/doc-user/*" --output json --profile "${awsProfile}" | tee ${tmpFile}
   fi
   errorCode=${PIPESTATUS[0]}
   if [ $errorCode -ne 0 ]; then

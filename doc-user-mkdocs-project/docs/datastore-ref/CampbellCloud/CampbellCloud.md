@@ -3,7 +3,7 @@
 *   [Overview](#overview)
 *   [Standard Time Series Properties](#standard-time-series-properties)
 *   [Other Specifications and Integration Considerations](#other-specifications-and-integration-considerations)
-    +   [Timezone Handling](#timezone-handling)
+    +   [Time Zone Handling](#time-zone-handling)
     +   [Data Interval Handling](#data-interval-handling)
 *   [Limitations](#limitations)
 *   [Datastore Configuration File](#datastore-configuration-file)
@@ -13,6 +13,9 @@
 
 ## Overview ##
 
+**The Campbell Cloud datastore has been replaced by the [CampbellON](../CampbellON/CampbellON.md) datastore.
+This older documentation is reatained to support transition to CampbellOn.**
+
 The Campbell Cloud web services allow queries by software,
 including web applications and analysis tools such as TSTool.
 TSTool accesses Campbell Cloud web services using the Campbell Cloud plugin.
@@ -21,11 +24,11 @@ However, long-term archival data may not be available.
 
 See the following documentation:
 
-*   [Campbell Cloud Getting Started Guide](../../resources/CampbellCloud-API-GettingStartedGuide.pdf).
-*   [Campbell Cloud API documentation](https://us-west-2.campbell-cloud.com/api/v1/docs/).
-*   [Install Campbell Cloud Plugin appendix](../../appendix-install/install.md)
-*   [Campbell Cloud TSID command](../../command-ref/TSID/TSID.md)
-*   [`ReadCampbellCloud` command](../../command-ref/ReadCampbellCloud/ReadCampbellCloud.md)
+*   [Campbell Cloud Getting Started Guide](../../resources/CampbellCloud-API-GettingStartedGuide.pdf)
+*   [Campbell Cloud API documentation](https://us-west-2.campbell-cloud.com/api/v1/docs/)
+*   [Install CampbellON Plugin appendix](../../appendix-install/install.md)
+*   [Campbell Cloud TSID command](../../command-ref/CampbellCloud/TSID/TSID.md)
+*   [`ReadCampbellCloud` command](../../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md)
 
 TSTool primarily uses the following Campbell Cloud web services:
 
@@ -99,7 +102,7 @@ The meaning of the TSID parts is as follows:
 *   The `LocationId` is set to:
     +   Campbell Cloud station identifier (`station_id` in JSON).
         This is a unique identifier for the entire Campbell Cloud and there does not appear to be
-        a shorder idenntifier avaialable (although it may be possible to use a subset of the identifier).
+        a shorter identifier available (although it may be possible to use a subset of the identifier).
 *   The `DataSource` is set to:
     +   `CampbellCloud` always, not necessary to query the time series.
     +   It may be possible to use the organization name,
@@ -162,7 +165,7 @@ The following are other specifications related to TSTool plugin integration with
         Time series data points have a limit of 1500 points.
         If the requested period returns more than 1500 points multiple requests will occur.
 5.  **Time zone:**
-    *   See the [Timezone Handling](#timezone-handling) section below.
+    *   See the [Time Zone Handling](#time-zone-handling) section below.
 6.  **Timestamp and Data Interval:**
     1.  Currently, TSTool handles all time series as irregular interval with default `IrregSecond` interval.
     2.  Times are saved to millisecond precision.
@@ -172,55 +175,55 @@ The following are other specifications related to TSTool plugin integration with
     1.  Campbell Cloud does not store a data flag for values.
     2.  If duplicate values are encountered at the same time, the last value encountered is saved in the time series.
 
-### Timezone Handling ###
+### Time Zone Handling ###
 
-The following are features of Campbell Cloud related to timezone:
+The following are features of Campbell Cloud related to time zone:
 
 *   Campbell Cloud internally stores data in UTC and web service times and query parameters use UTC by default.
 *   Web service API query parameters such as time series period use [Epoch](https://en.wikipedia.org/wiki/Epoch_(computing)) milliseconds
     (refer to the API documentation).
-*   The station local time zone does not appear to be saved consistently in Campbell cloud,
-    but it may be possible to configure this metadata and automatically convert UTC data to station timezone.
+*   The station local time zone does not appear to be saved consistently in Campbell Cloud,
+    but it may be possible to configure this metadata and automatically convert UTC data to station time zone.
     Currently the TSTool plugin does not use this value.
-*   Using an output timezone that uses [daylight saving time](https://en.wikipedia.org/wiki/Daylight_saving_time)
+*   Using an output time zone that uses [daylight saving time](https://en.wikipedia.org/wiki/Daylight_saving_time)
     will result in a one hour when no data exist (because time skips forward by an hour)
     and one hour each year when duplicate values exist (because time skips back by one hour).
-    These discontinuties are not present in the UTC timeline, which does not use daylight saving,
+    These discontinuities are not present in the UTC timeline, which does not use daylight saving,
     but will be present if local time are used during input and output.
 
-TSTool is able to handle various timezone representations for the date/times used with the time series period of record
+TSTool is able to handle various time zone representations for the date/times used with the time series period of record
 and individual time series values.
-No (empty) timezone is also allowed,
-which implies that the timezone is not important (e.g., for date) or is consistent (for date/time).
-Constantly checking date/times for timezone compatibility in each command is a complication that is often ignored.
-In most cases, the data for a workflow will have constant timezone because all data are local.
-However, it is always best if the workflow clearly enforces consistent timezone.
+No (empty) time zone is also allowed,
+which implies that the time zone is not important (e.g., for date) or is consistent (for date/time).
+Constantly checking date/times for time zone compatibility in each command is a complication that is often ignored.
+In most cases, the data for a workflow will have constant time zone because all data are local.
+However, it is always best if the workflow clearly enforces consistent time zone.
 
 The [`SetInputPeriod`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/SetInputPeriod/SetInputPeriod/) command
-and [`ReadCampbellCloud`](../../command-ref/ReadCampbellCloud/ReadCampbellCloud.md)
+and [`ReadCampbellCloud`](../../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md)
 `InputStart`, `InputEnd`, and `Timezone` command parameters set the input (read) period.
 
-The timezone is handled as follows:
+The time zone is handled as follows:
 
-*   Timezones used in date/times in command parameters should use the timezone name (e.g., `America/Denver` or `UTC`),
+*   Time zones used in date/times in command parameters should use the time zone name (e.g., `America/Denver` or `UTC`),
     not UTC offset format (e.g., `+06:00`).
     This allows daylight saving time to be properly handled throughout the year and period of record.
     See the ["List of tz database time zones" on Wikipedia](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-    "TZ Identifier" for a list of recognized timezones.
-*   If the timezone is not specified in the input period,
-    the Campbell Cloud [`TSID`](../../command-ref/TSID/TSID.md) and
-    [`ReadCampbellCloud`](../../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) commands
-    will use the computer's timezone.
+    "TZ Identifier" for a list of recognized time zones.
+*   If the time zone is not specified in the input period,
+    the Campbell Cloud [`TSID`](../../command-ref/CampbellCloud/TSID/TSID.md) and
+    [`ReadCampbellCloud`](../../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) commands
+    will use the computer's time zone.
     This allows the current time to be used effectively.
-*   If a timezone is specified in the period or the
-    [`ReadCampbellCloud`](../../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command `Timezone` parameter,
+*   If a time zone is specified in the period or the
+    [`ReadCampbellCloud`](../../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) command `Timezone` parameter,
     it will be used to determine the time and will be converted to UTC for API requests.
-*   The time timezone used with the input period is used to determine the [Epoch](https://en.wikipedia.org/wiki/Epoch_(computing))
+*   The time time zone used with the input period is used to determine the [Epoch](https://en.wikipedia.org/wiki/Epoch_(computing))
     milliseconds, which are used to query Campbell Cloud time series data.
 *   The `Timezone` parameter for the
-    [`ReadCampbellCloud`](../../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command
+    [`ReadCampbellCloud`](../../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) command
     can be used to specify the output time zone (default is UTC).
-    Currently the output time zone is not automatically determined from station or other timezone
+    Currently the output time zone is not automatically determined from station or other time zone
     in Campbell Cloud.
 
 ### Data Interval Handling ###
@@ -387,7 +390,7 @@ The `Name` property is the datastore name that will be used by the TSTool - the 
 but is often the same as the `Name` with extension `.cfg`.
 
 ```
-# Configuration information for the Campbell CLoud web service datastore.
+# Configuration information for the Campbell Cloud web service datastore.
 # Properties are:
 #
 # Enabled - indicates if the datastore is enabled (active)
@@ -421,8 +424,7 @@ Cambell Cloud Web Services Datastore Configuration File
 The following table describes configuration file properties.
 See the [Campbell Cloud Getting Started Guide](../../resources/CampbellCloud-API-GettingStartedGuide.pdf)
 and [`create-token`](https://us-west-2.campbell-cloud.com/api/v1/docs/#tag/tokens-v1/operation/create-token)
-service documentation 
-for information about generating the API token.
+service documentation for information about generating the API token.
 
 **<p style="text-align: center;">
 Campbell Cloud Web Services Datastore Configuration File Properties
@@ -442,9 +444,9 @@ Campbell Cloud Web Services Datastore Configuration File Properties
 
 ## See Also 
 
-*   [Campbell Cloud TSID](../../command-ref/TSID/TSID.md) command
+*   [Campbell Cloud TSID](../../command-ref/CampbellCloud/TSID/TSID.md) command
 *   [`ReadDelimitedFile`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/ReadDelimitedFile/ReadDelimitedFile/) command
-*   [`ReadCampbellCloud`](../../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command
+*   [`ReadCampbellCloud`](../../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) command
 *   [`ReadTableFromDelimitedFile`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/ReadTableFromDelimitedFile/ReadTableFromDelimitedFile/) command
 *   [`ReadTableFromJSON`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/ReadTableFromJSON/ReadTableFromJSON/) command
 *   [`SetInputPeriod`](https://opencdss.state.co.us/tstool/latest/doc-user/command-ref/SetInputPeriod/SetInputPeriod/) command

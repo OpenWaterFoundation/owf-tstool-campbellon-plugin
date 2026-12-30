@@ -71,9 +71,9 @@ getCloudFrontDistribution() {
 getPluginVersion() {
   local srcFile
 
-  # Maven folder structure results in duplicate 'owf-tstool-campbellcloud-plugin'?
+  # Maven folder structure results in duplicate 'owf-tstool-campbellon-plugin'?
   # TODO smalers 2022-05-19 need to enable this.
-  srcFile="${repoFolder}/owf-tstool-campbellcloud-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellcloud/PluginMeta.java"  
+  srcFile="${repoFolder}/owf-tstool-campbellon-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellon/PluginMeta.java"  
   # Get the version from the code
   # line looks like:
   #  public static final String VERSION = "1.0.0 (2022-05-27)";
@@ -248,7 +248,7 @@ printUsage() {
   echoStderr ""
   echoStderr "Usage:  ${programName} --aws-profile=profile"
   echoStderr ""
-  echoStderr "Copy the TSTool Campbell Cloud plugin installer files to the Amazon S3 static website folder:"
+  echoStderr "Copy the TSTool CampbellON plugin installer files to the Amazon S3 static website folder:"
   echoStderr "  ${s3FolderUrl}"
   echoStderr "The latest installer matching the current plugin version is uploaded."
   echoStderr ""
@@ -268,7 +268,7 @@ printVersion() {
   echoStderr ""
   echoStderr "${programName} version ${programVersion} ${programVersionDate}"
   echoStderr ""
-  echoStderr "TSTool Campbell Cloud Plugin"
+  echoStderr "TSTool CampbellON Plugin"
   echoStderr "Copyright 2025 Open Water Foundation."
   echoStderr ""
   echoStderr "License GPLv3+:  GNU GPL version 3 or later"
@@ -394,7 +394,7 @@ uploadInstaller() {
     # The following handles Windows upload when run on Cygwin.
     if [ "$includeWindows" = "yes" ]; then
       # File for the zip file (Windows).
-      zipFilePattern="${distFolder}/tstool-campbellcloud-plugin-${pluginVersion}-win-*.zip"
+      zipFilePattern="${distFolder}/tstool-campbellon-plugin-${pluginVersion}-win-*.zip"
       logInfo "Zip file pattern is: ${zipFilePattern}"
       # Get the latest installer for the version.
       latestZipFile=$(ls -1 ${zipFilePattern} | sort -r | head -1)
@@ -422,7 +422,7 @@ uploadInstaller() {
             exit 1
           fi
           # Use a wildcard to invalidate subfolders.
-          cloudFrontFile="/tstool-campbellcloud-plugin/${pluginVersion}/software/*"
+          cloudFrontFile="/tstool-campbellon-plugin/${pluginVersion}/software/*"
           invalidateCloudFront ${cloudFrontDistributionId} ${cloudFrontFile}
         fi
       else
@@ -460,8 +460,8 @@ pluginVersion=$(getPluginVersion)
 setAwsExe
 
 # Root AWS S3 location where files are to be uploaded.
-s3FolderUrl="s3://software.openwaterfoundation.org/tstool-campbellcloud-plugin"
-gpDownloadUrl="https://software.openwaterfoundation.org/tstool-campbellcloud-plugin"
+s3FolderUrl="s3://software.openwaterfoundation.org/tstool-campbellon-plugin"
+gpDownloadUrl="https://software.openwaterfoundation.org/tstool-campbellon-plugin"
 
 # Defaults for whether operating systems are included in upload:
 # - default is to upload all but change when Windows is not involved since won't be on the machine
@@ -502,13 +502,13 @@ fi
 
 # Print useful information to use after running the script.
 logInfo ""
-logInfo "${installerUpdateCount} TSTool Campbell Cloud plugin installers were uploaded to Amazon S3 location:"
+logInfo "${installerUpdateCount} TSTool CampbellON plugin installers were uploaded to Amazon S3 location:"
 logInfo ""
 logInfo "  ${s3FolderUrl}"
 logInfo "  ${gpDownloadUrl}"
 logInfo ""
 logInfo "Next steps are to do the following:"
-logInfo "  - Visit the following folder to download the TSTool Campbell Cloud plugin:"
+logInfo "  - Visit the following folder to download the TSTool CampbellON plugin:"
 logInfo "      ${gpDownloadUrl}/"
 logInfo ""
 

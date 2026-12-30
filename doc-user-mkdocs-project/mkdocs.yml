@@ -2,7 +2,7 @@
 # Use hash-comments to comment out pages have not been written
 # Reference: http://www.mkdocs.org/user-guide/configuration/
 #
-site_name: Open Water Foundation / TSTool Campbell Cloud Plugin
+site_name: Open Water Foundation / TSTool CampbellON Plugin
 nav:
 - Home: index.md
 - Introduction: introduction/introduction.md
@@ -11,10 +11,14 @@ nav:
 - Troubleshooting: troubleshooting/troubleshooting.md
 - Reference - Commands:
   - Overview: command-ref/overview.md
-  - ReadCampbellCloud: command-ref/ReadCampbellCloud/ReadCampbellCloud.md
+  - ReadCampbellON: command-ref/ReadCampbellON/ReadCampbellON.md
   - TSID: command-ref/TSID/TSID.md
+  - Campbell Cloud (deprecated):
+    - ReadCampbellCloud: command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md
+    - TSID: command-ref/CampbellCloud/TSID/TSID.md
 - Reference - Datastores:
   - Overview: datastore-ref/overview.md
+  - CampbellON Web Services: datastore-ref/CampbellON/CampbellON.md
   - Campbell Cloud Web Services: datastore-ref/CampbellCloud/CampbellCloud.md
 - 'Appendix - Release Notes': appendix-release-notes/release-notes.md
 - 'Appendix - Install Plugin': appendix-install/install.md
@@ -43,7 +47,7 @@ extra:
 #repo_url:  https://github.com/OpenWaterFoundation/cdss-app-tstool-doc-user
 # ------------------------------------------------
 site_author:  Open Water Foundation
-site_description:  TSTool Campbell Cloud Plugin
+site_description:  TSTool CampbellON Plugin
 # ------------------------------------------------
 # Use Material theme
 # - installation notes:  https://github.com/squidfunk/mkdocs-material

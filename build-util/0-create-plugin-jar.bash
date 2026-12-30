@@ -6,10 +6,10 @@
 #   folder consistent with the TSTool plugins folder:
 #
 #     TSTool 15:
-#       ./tstool/NN/plugins/owf-tstool-campbellcloud-plugin/1.0.0/
+#       ./tstool/NN/plugins/owf-tstool-campbellon-plugin/1.0.0/
 #
 #     TSTool before version 15:
-#       ./tstool/NN/plugins/owf-tstool-campbellcloud-plugin/
+#       ./tstool/NN/plugins/owf-tstool-campbellon-plugin/
 
 # Supporting functions, alphabetized.
 
@@ -80,9 +80,9 @@ echoStderr() {
 # Get the plugin version (e.g., 1.2.0)
 # - the version is printed to stdout so assign function output to a variable
 getPluginVersion() {
-  # Maven folder structure results in duplicate 'owf-tstool-campbellcloud-plugin'?
+  # Maven folder structure results in duplicate 'owf-tstool-campbellon-plugin'?
   # TODO smalers 2022-05-19 need to enable this.
-  srcFile="${repoFolder}/owf-tstool-campbellcloud-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellcloud/PluginMeta.java"  
+  srcFile="${repoFolder}/owf-tstool-campbellon-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellon/PluginMeta.java"  
   # Get the version from the code line like:
   #   public static final String VERSION = "1.0.0 (2022-05-27)";
   if [ -f "${srcFile}" ]; then
@@ -143,7 +143,7 @@ repoFolder=$(dirname ${scriptFolder})
 gitReposFolder=$(dirname ${repoFolder})
 tstoolMainRepoFolder=${gitReposFolder}/cdss-app-tstool-main
 
-#mavenProjectFolder=${repoFolder}/owf-tstool-campbellcloud-plugin
+#mavenProjectFolder=${repoFolder}/owf-tstool-campbellon-plugin
 #mavenPomFile=${mavenProjectFolder}/pom.xml
 
 # Get the plugin version, which is used in the jar file name.
@@ -169,19 +169,19 @@ fi
 # Standard locations for plugin files:
 # - put after determining versions
 # - the folders adhere to Maven folder structure
-devBinFolder="${repoFolder}/owf-tstool-campbellcloud-plugin/target/classes"
+devBinFolder="${repoFolder}/owf-tstool-campbellon-plugin/target/classes"
 
 # Main folder for installed plugins.
 pluginsFolder="$HOME/.tstool/${tstoolMajorVersion}/plugins"
 
 # Main installed folder for the plugin.
-mainPluginFolder="${pluginsFolder}/owf-tstool-campbellcloud-plugin"
+mainPluginFolder="${pluginsFolder}/owf-tstool-campbellon-plugin"
 
 # Version installed folder for the plugin.
 versionPluginFolder="${mainPluginFolder}/${pluginVersion}"
 
-jarFile="${versionPluginFolder}/owf-tstool-campbellcloud-plugin-${pluginVersion}.jar"
-manifestFile="${repoFolder}/owf-tstool-campbellcloud-plugin/src/main/resources/META-INF/MANIFEST.MF"
+jarFile="${versionPluginFolder}/owf-tstool-campbellon-plugin-${pluginVersion}.jar"
+manifestFile="${repoFolder}/owf-tstool-campbellon-plugin/src/main/resources/META-INF/MANIFEST.MF"
 
 pluginDepFolder="${versionPluginFolder}/dep"
 
@@ -230,6 +230,7 @@ cd ${devBinFolder}
 "${javaInstallHome}/bin/jar" -cvfm ${jarFile} ${manifestFile} *
 if [ ! "$?" = "0" ]; then
   echoStderr "${errorColor}[ERROR] Error creating jar file.  Exiting.${endColor}"
+  echoStderr "${errorColor}[ERROR] Make sure that TSTool is not running.${endColor}"
   exit 1
 fi
 

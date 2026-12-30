@@ -1,13 +1,13 @@
 # TSTool / Getting Started #
 
-This chapter provides an overview of getting started with TSTool and the Campbell Cloud plugin commands.
+This chapter provides an overview of getting started with TSTool and the CampbellON plugin commands.
 
 *   [Introduction](#introduction)
 *   [Installing and Configuring TSTool](#installing-and-configuring-tstool)
 *   [Starting TSTool](#starting-tstool)
-*   [Installing the Campbell Cloud Plugin](#installing-the-campbell-cloud-plugin)
-*   [Listing Campbell Cloud Time Series](#listing-campbell-cloud-time-series)
-*   [Using the Campbell Cloud Plugin Commands](#using-the-campbell-cloud-plugin-commands)
+*   [Installing the CampbellON Plugin](#installing-the-campbellon-plugin)
+*   [Listing CampbellON Time Series](#listing-campbellon-time-series)
+*   [Using the CampbellON Plugin Commands](#using-the-campbellon-plugin-commands)
 
 ----------------
 
@@ -20,7 +20,7 @@ The TSTool UI design follows several basic concepts and interactions.
 *   See the [TSTool Documentation Getting Started](https://opencdss.state.co.us/tstool/latest/doc-user/getting-started/getting-started/)
     documentation for core product information.
 
-The remainder of this documentation focuses on getting started with TSTool using the Campbell Cloud plugin.
+The remainder of this documentation focuses on getting started with TSTool using the CampbellON plugin.
 
 ## Installing and Configuring TSTool ##
 
@@ -57,15 +57,15 @@ running in batch mode in order for TSTool to fully understand the working direct
 See the [Running TSTool in Various Modes appendix](https://opencdss.state.co.us/tstool/latest/doc-user/appendix-running/running/)
 for more information about running in batch and other modes.
 
-## Installing the Campbell Cloud Plugin ##
+## Installing the CampbellON Plugin ##
 
 See the [Appendix - Install Plugin](../appendix-install/install.md) documentation for instructions to install the plugin.
 
-## Listing Campbell Cloud Time Series ##
+## Listing CampbellON Time Series ##
 
-The main TSTool user interface can be used to list Campbell Cloud time series, as follows:
+The main TSTool user interface can be used to list CampbellON time series, as follows:
 
-1.  Select a Campbell Cloud datastore from the ***Datastore*** choices.
+1.  Select a CampbellON datastore from the ***Datastore*** choices.
 2.  Select a data type using the ***Data type*** choices, or select `*` to list all data types.
 3.  Select a time step (interval) using the ***Time step*** choices, or select `*` to list all timesteps.
 4.  Use the ***Where*** choices to specify time series filters,
@@ -80,28 +80,28 @@ The time series can then be copied to the ***Commands*** area as
 </p>**
 
 **<p style="text-align: center;">
-Campbell Cloud Time Series List (<a href="../time-series-list.png">see full-size image)</a>
+CampbellON Time Series List (<a href="../time-series-list.png">see full-size image)</a>
 </p>**
 
-## Using the Campbell Cloud Plugin Commands ##
+## Using the CampbellON Plugin Commands ##
 
-TSTool Campbell Cloud plugin commands are provided to read time series from Campbell Cloud.
+TSTool CampbellON plugin commands are provided to read time series from CampbellON.
 Additional commands may be added in the future as needed.
 The primary uses of the plugin commands are:
 
-*   read time series from Campbell Cloud web services to allow processing by other TSTool commands
-*   automate visualizing Campbell Cloud time series
-*   combine time series from Campbell Cloud and other sources
+*   read time series from CampbellON web services to allow processing by other TSTool commands
+*   automate visualizing CampbellON time series
+*   combine time series from CampbellON and other sources
 
 The following is a summary of plugin commands,
 which are listed in the ***Commmands(Plugin)*** menu.
 
 **<p style="text-align: center;">
-Campbell Cloud Plugin Commands
+CampbellON Plugin Commands
 </p>**
 
 | **Command** | **Description** |
 | -- | -- |
-| [`ReadCampbellCloud`](../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) | Read one or more time series from the Campbell Cloud web services. |
+| [`ReadCampbellON`](../command-ref/ReadCampbellON/ReadCampbellON.md) | Read one or more time series from the CampbellON web services. |
 
-See also the [`TSID`](../command-ref/TSID/TSID.md) command format for Campbell Cloud time series.
+See also the [`TSID`](../command-ref/TSID/TSID.md) command format for CampbellON time series.

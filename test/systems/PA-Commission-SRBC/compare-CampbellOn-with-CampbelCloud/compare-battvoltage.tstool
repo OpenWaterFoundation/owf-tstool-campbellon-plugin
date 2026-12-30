@@ -1,0 +1,26 @@
+# Compare BattVoltage for CampbellOn and CampbellCloud.
+#
+# Read time series from Campbell Cloud.
+#
+# Jerseytown Community Center, aspen10 RainVUE station, datastream=019a4ab6-fa16-7477-8df3-275cc6020152
+7130b1c3-8ed9-480c-9714-935ccfbe9ae1.CampbellCloud.BattVoltage.IrregSecond~CampbellCloud-SRBC
+# W Br Chillisquaque at PA-44, aspen10 RangeVUE station, datastream=019a4b68-5edb-79c1-b6f2-fa6c3daf84bf
+9faed039-0226-4b98-b425-d04ebc637696.CampbellCloud.BattVoltage.IrregSecond~CampbellCloud-SRBC
+# Van Dine (Katy’s) Church, aspen10 RainVUE station, datastream=019a4b0a-9cb1-7eec-b492-eab4840e7f7c
+ecb4a4fd-f194-49c4-ad87-30c1e9ad86cd.CampbellCloud.BattVoltage.IrregSecond~CampbellCloud-SRBC
+# Montour County EOC Weather, aspen10 ClimaVUE station, datastream=019a4b20-a64e-7c54-913a-8342fcadd0cf
+ac5f5f38-fac5-4fce-becf-f410f0836ccc.CampbellCloud.BattVoltage.IrregSecond~CampbellCloud-SRBC
+#
+# Read time series from CampbellOn.
+#
+# Jerseytown Community Center, aspen10 RainVUE station, datastream=019a4ab6-fa16-7477-8df3-275cc6020152
+7130b1c3-8ed9-480c-9714-935ccfbe9ae1.CampbellON.BattVoltage.IrregSecond~CampbellON-SRBC
+# W Br Chillisquaque at PA-44, aspen10 RangeVUE station, datastream=019a4b68-5edb-79c1-b6f2-fa6c3daf84bf
+9faed039-0226-4b98-b425-d04ebc637696.CampbellON.BattVoltage.IrregSecond~CampbellON-SRBC
+# Van Dine (Katy’s) Church, aspen10 RainVUE station, datastream=019a4b0a-9cb1-7eec-b492-eab4840e7f7c
+ecb4a4fd-f194-49c4-ad87-30c1e9ad86cd.CampbellON.BattVoltage.IrregSecond~CampbellON-SRBC
+# Montour County EOC Weather, aspen10 ClimaVUE station, datastream=019a4b20-a64e-7c54-913a-8342fcadd0cf
+ac5f5f38-fac5-4fce-becf-f410f0836ccc.CampbellON.BattVoltage.IrregSecond~CampbellON-SRBC
+#
+# Compare the time series.
+CompareTimeSeries(IfDifferent="Warn")

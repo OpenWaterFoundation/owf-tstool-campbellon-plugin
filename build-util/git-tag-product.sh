@@ -15,9 +15,9 @@ echoStderr() {
 # Get the plugin version (e.g., 1.2.0)
 # - the version is printed to stdout so assign function output to a variable
 getPluginVersion() {
-  # Maven folder structure results in duplicate 'owf-tstool-campbellcloud-plugin'?
+  # Maven folder structure results in duplicate 'owf-tstool-campbellon-plugin'?
   # TODO smalers 2022-05-19 need to enable this.
-  srcFile="${repoFolder}/owf-tstool-campbellcloud-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellcloud/PluginMeta.java"  
+  srcFile="${repoFolder}/owf-tstool-campbellon-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellon/PluginMeta.java"  
   # Get the version from the code
   # line looks like:
   #  public static final String VERSION = "1.0.0 (2022-05-27)";
@@ -44,7 +44,7 @@ repoHome=$(dirname ${scriptFolder})
 gitReposHome=$(dirname ${repoHome})
 
 # Product repository.
-mainRepo="owf-tstool-campbellcloud-plugin"
+mainRepo="owf-tstool-campbellon-plugin"
 mainRepoFolder="${repoHome}"
 repoFolder="${repoHome}"
 
@@ -61,7 +61,7 @@ echo "mainRepoFolder=${mainRepoFolder}"
 # - this is used as information to help the user specify an intelligent tag name and commit message
 # - grep -m 1 means stop after first occurrence
 productVersion=$(getPluginVersion)
-productName="tstool-campbellcloud-plugin"
+productName="tstool-campbellon-plugin"
 
 # Run the generic utility script
 ${scriptFolder}/git-util/git-tag-all.sh -m "${mainRepo}" -g "${gitReposHome}" -N "${productName}" -V "${productVersion}" $@

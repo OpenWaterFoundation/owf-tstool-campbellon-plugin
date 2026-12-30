@@ -1,0 +1,26 @@
+# Compare CampbellOn and Campbell Cloud Rain
+#
+# Read Campbell Cloud
+#
+# Van Dine (Katy’s) Church, aspen10 RainVUE station, datastream=019a4b0a-50de-77b5-86eb-2c4d5ddcf097
+ecb4a4fd-f194-49c4-ad87-30c1e9ad86cd.CampbellCloud.Rain.IrregSecond~CampbellCloud-SRBC
+# Montour County EOC Weather, aspen10 ClimaVUE station, datastream=019a4b1f-59a2-785d-88b0-4933339131be
+ac5f5f38-fac5-4fce-becf-f410f0836ccc.CampbellCloud.Rain.IrregSecond~CampbellCloud-SRBC
+# Fairview Mountain Church, aspen10 RainVUE station, datastream=01a131c8-4892-7a1e-b265-f73c0e90d827
+724c822c-ce9e-4340-b675-7851d77873b6.CampbellCloud.Rain.IrregSecond~CampbellCloud-SRBC
+# Jerseytown Community Center, aspen10 RainVUE station, datastream=019a4ab5-bba5-757a-b3db-65d6efd72fac
+7130b1c3-8ed9-480c-9714-935ccfbe9ae1.CampbellCloud.Rain.IrregSecond~CampbellCloud-SRBC
+#
+# Read CampbellON
+#
+# Jerseytown Community Center, aspen10 RainVUE station, datastream=019a4ab5-bba5-757a-b3db-65d6efd72fac
+7130b1c3-8ed9-480c-9714-935ccfbe9ae1.CampbellON.Rain.IrregSecond~CampbellON-SRBC
+# Van Dine (Katy’s) Church, aspen10 RainVUE station, datastream=019a4b0a-50de-77b5-86eb-2c4d5ddcf097
+ecb4a4fd-f194-49c4-ad87-30c1e9ad86cd.CampbellON.Rain.IrregSecond~CampbellON-SRBC
+# Montour County EOC Weather, aspen10 ClimaVUE station, datastream=019a4b1f-59a2-785d-88b0-4933339131be
+ac5f5f38-fac5-4fce-becf-f410f0836ccc.CampbellON.Rain.IrregSecond~CampbellON-SRBC
+# Fairview Mountain Church, aspen10 RainVUE station, datastream=01a131c8-4892-7a1e-b265-f73c0e90d827
+724c822c-ce9e-4340-b675-7851d77873b6.CampbellON.Rain.IrregSecond~CampbellON-SRBC
+#
+# Compare the time series.
+CompareTimeSeries(IfDifferent="Warn")

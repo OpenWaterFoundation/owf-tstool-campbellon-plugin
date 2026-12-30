@@ -1,7 +1,7 @@
-# TSTool Campbell Cloud Plugin / Introduction #
+# TSTool CampbellON Plugin / Introduction #
 
 *   [Introduction](#introduction)
-*   [TSTool use with Campbell Cloud Web Services](#tstool-use-with-campbell-cloud-web-services)
+*   [TSTool use with CampbellON Web Services](#tstool-use-with-campbellon-web-services)
 
 ----------------------
 
@@ -22,18 +22,18 @@ which also enhances the software based on project needs.
 
 *   See the latest [TSTool Documentation](https://opencdss.state.co.us/tstool/latest/doc-user/) to learn about core TSTool features.
 *   See the [TSTool Download website](https://opencdss.state.co.us/tstool/) for the most recent software versions and documentation.
-*   See the [Campbell Cloud Plugin download page](https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/).
+*   See the [CampbellON Plugin download page](https://software.openwaterfoundation.org/tstool-campbellon-plugin/).
 
-## TSTool use with Campbell Cloud Web Services ##
+## TSTool use with CampbellON Web Services ##
 
-Campbell Cloud Web Services provide access to data that are maintained in the Campbell Cloud system.
+CampbellON Web Services provide access to data that are maintained in the CampbellON system.
 See the following resources:
 
-*   [Campbell Cloud Web Service Documentation](https://us-west-2.campbell-cloud.com/api/v1/docs/)
+*   [CampbellON API Documentation](https://campbellon.com/docs/)
 
-The [Campbell Cloud datastore documentation](../datastore-ref/CampbellCloud/CampbellCloud.md) describes how TSTool integrates with Campbell Cloud.
+The [CampbellON datastore documentation](../datastore-ref/CampbellON/CampbellON.md) describes how TSTool integrates with CampbellON.
 
-The [`ReadCampbellCloud`](../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command can be used to read time series,
+The [`ReadCampbellON`](../command-ref/ReadCampbellON/ReadCampbellON.md) command can be used to read time series,
 in addition to [time series identifiers](../command-ref/TSID/TSID.md) that are generated from the main TSTool interface.
 
 The following examples showing how to query battery voltage (`BattVoltage`) time series and the resulting time series graph.
@@ -54,7 +54,7 @@ TSTool Main Interface (<a href="../tstool-main.png">see full-size image)</a>
 TSTool Graph for a Historical Period (<a href="../tstool-graph.png">see full-size image)</a>
 </p>**
 
-Campbell Cloud data measurement intervals and timestamps vary depending on the station configuration and sensors that are used.
+CampbellON data measurement intervals and timestamps vary depending on the station configuration and sensors that are used.
 For example, the following illustrate Campbell Aspen 10 station battery voltage (`BattVoltage`) data for several stations.
 Note that the graph appears to show a 10-minute interval for data, which are instantaneous samples.
 
@@ -93,8 +93,8 @@ A closer examination of the tabular data confirms that the timestamps for each v
 have regular 5-minute spacing, and the second and sub-second values are zero,
 which is indicative of a computed value.
 
-The nuances of data requires that software that consumes the data is able to handle Campbell Cloud conventions.
-See the [Campbell Cloud DataStore](../datastore-ref/CampbellCloud/CampbellCloud.md)
+The nuances of data requires that software that consumes the data is able to handle CampbellON conventions.
+See the [CampbellON DataStore](../datastore-ref/CampbellON/CampbellON.md)
 documentation for more details about data conventions.
 
 **<p style="text-align: center;">

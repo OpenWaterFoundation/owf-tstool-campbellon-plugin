@@ -1,16 +1,17 @@
-# owf-tstool-campbellcloud-plugin User Documentation #
+# owf-tstool-campbellon-plugin User Documentation #
 
 This folder contains the user documentation for the Open Water Foundation TSTool
-Campbell Cloud web services plugin software, including release notes.
+CampbellON web services plugin software, including release notes.
 
 See also:
 
 *   [Colorado's Decision Support Systems TSTool](http://opencdss.state.co.us/tstool/latest/doc-user/) documentation.
 *   [TSTool Software Downloads](http://opencdss.state.co.us/tstool/)
 *   [Open Water Foundation Software](https://software.openwaterfoundation.org/)
-*   [Campbell Cloud API documentation](https://us-west-2.campbell-cloud.com/api/v1/docs/) - requires a Campbell Cloud account and API token
-*   [TSTool Campbell Cloud Plugin download page](https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/)
-*   [TSTool Campbell Cloud Plugin Documentation](https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/latest/doc-user/)
+*   [TSTool CampbellON Plugin download page](https://software.openwaterfoundation.org/tstool-campbellon-plugin/)
+*   [TSTool CampbellON Plugin Documentation](https://software.openwaterfoundation.org/tstool-campbellon-plugin/latest/doc-user/)
+*   [CampbellON API Reference](https://campbellon.com/docs/)
+*   [Campbell Cloud API Documentation](https://us-west-2.campbell-cloud.com/api/v1/docs/) - replaced by CampbellON
 
 See the following sections on this page:
 

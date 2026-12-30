@@ -1,0 +1,7 @@
+# Compare SRBC stage time series for CampbellOn and CampbellCloud.
+#
+# W Br Chillisquaque at PA-44, aspen10 RangeVUE station, datastream=019a4b68-5c3e-7808-9cea-4584f9b308f8
+9faed039-0226-4b98-b425-d04ebc637696.CampbellON.Stage.IrregSecond~CampbellON-SRBC
+# W Br Chillisquaque at PA-44, aspen10 RangeVUE station, datastream=019a4b68-5c3e-7808-9cea-4584f9b308f8
+9faed039-0226-4b98-b425-d04ebc637696.CampbellCloud.Stage.IrregSecond~CampbellCloud-SRBC
+CompareTimeSeries(CompareFlags="True",IfDifferent="Warn")
