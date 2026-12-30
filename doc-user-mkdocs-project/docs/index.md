@@ -1,9 +1,10 @@
-# OWF / TSTool Campbell Cloud Data Plugin #
+# OWF / TSTool CampbellON Data Plugin #
 
 This is the user documentation for the Open Water Foundation TSTool
-[Campbell Cloud](https://us-west-2.campbell-cloud.com/api/v1/docs/)
+[CampbellON](https://campbellon.com/docs/)
 web services plugin.
-This plugin allows Campbell Cloud time series to be listed and read.
+This plugin allows CampbellON time series to be listed and read.
+The CampbellON API replaces the older and similar Campbell Cloud API.
 
 *   [Acknowledgements](#acknowledgements)
 *   [How to Use this Documentation](#how-to-use-this-documentation)
@@ -12,7 +13,7 @@ This plugin allows Campbell Cloud time series to be listed and read.
 This documentation has been updated for:
 
 *   TSTool version 15.4.0
-*   TSTool Campbell Cloud plugin version 1.0.6
+*   TSTool CampbellON plugin version 2.0.0
 
 **TSTool 15.0.0 or later is required for this version of the plugin due to Java being updated to version 11.**
 
@@ -46,4 +47,4 @@ See also the full TSTool documentation:
 
 ## Software Download Page ##
 
-See the [TSTool Campbell Cloud Plugin](https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/) download page.
+See the [TSTool CampbellON Plugin](https://software.openwaterfoundation.org/tstool-campbellon-plugin/) download page.

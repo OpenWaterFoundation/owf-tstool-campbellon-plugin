@@ -2,9 +2,9 @@
 #
 # Create the plugin installer file for the download website:
 # - the current files in the following folder are zipped, keeping the plugin main folder:
-#     ./tstool/NN/plugins/owf-tstool-campbellcloud-plugin/
+#     ./tstool/NN/plugins/owf-tstool-campbellon-plugin/
 # - output is to the plugin 'dist' folder with filename like:
-#     tstool-campbellcloud-plugin-1.0.0-win-2206060102.zip
+#     tstool-campbellon-plugin-1.0.0-win-2206060102.zip
 #   where the number is YYMMDDHHMM
 
 # Supporting functions, alphabetized.
@@ -83,7 +83,7 @@ createPluginZipFile() {
   cd ${pluginsFolder}
   echoStderr "[INFO] Running 7zip to create zip file:  ${zipFile}"
   echoStderr "[INFO] Current folder is:  ${pluginsFolder}"
-  "${sevenzip}" a -tzip ${zipFile} "owf-tstool-campbellcloud-plugin/${pluginVersion}"
+  "${sevenzip}" a -tzip ${zipFile} "owf-tstool-campbellon-plugin/${pluginVersion}"
   exitStatus=$?
   if [ ${exitStatus} -ne 0 ]; then
     echoStderr "[INFO] Error running 7zip, exit status (${exitStatus})."
@@ -104,9 +104,9 @@ echoStderr() {
 getPluginVersion() {
   local srcFile
 
-  # Maven folder structure results in duplicate 'owf-tstool-campbellcloud-plugin'?
+  # Maven folder structure results in duplicate 'owf-tstool-campbellon-plugin'?
   # TODO smalers 2022-05-19 need to enable this.
-  srcFile="${repoFolder}/owf-tstool-campbellcloud-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellcloud/PluginMeta.java"  
+  srcFile="${repoFolder}/owf-tstool-campbellon-plugin/src/main/java/org/openwaterfoundation/tstool/plugin/campbellon/PluginMeta.java"  
   # Get the version from the code line like:
   #   public static final String VERSION = "1.0.0 (2022-05-27)";
   if [ -f "${srcFile}" ]; then
@@ -182,25 +182,25 @@ fi
 # Standard locations for plugin files:
 # - put after determining versions
 # - the folders adhere to Maven folder structure
-devBinFolder="${repoFolder}/owf-tstool-campbellcloud-plugin/target/classes"
+devBinFolder="${repoFolder}/owf-tstool-campbellon-plugin/target/classes"
 
 # Main folder for installed plugins.
 pluginsFolder="${HOME}/.tstool/${tstoolMajorVersion}/plugins"
 
 # Main installed folder for the plugin.
-mainPluginFolder="${pluginsFolder}/owf-tstool-campbellcloud-plugin"
+mainPluginFolder="${pluginsFolder}/owf-tstool-campbellon-plugin"
 
 # Version installed folder for the plugin.
 versionPluginFolder="${mainPluginFolder}/${pluginVersion}"
 
 # Jar file for the plugin.
-jarFile="${versionPluginFolder}/owf-tstool-campbellcloud-plugin-${pluginVersion}.jar"
+jarFile="${versionPluginFolder}/owf-tstool-campbellon-plugin-${pluginVersion}.jar"
 
 # Folder for dependencies.
 pluginDepFolder="${versionPluginsFolder}/dep"
 
 now=$(date +%Y%m%d%H%M)
-zipFile="${distFolder}/tstool-campbellcloud-plugin-${pluginVersion}-win-${now}.zip"
+zipFile="${distFolder}/tstool-campbellon-plugin-${pluginVersion}-win-${now}.zip"
 
 # Create the local plugin files to make sure they are current.
 echoStderr "[INFO] Creating the jar file with current development files..."

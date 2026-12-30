@@ -1,4 +1,4 @@
-# TSTool / Campbell Cloud Web Services Plugin / Release Notes #
+# TSTool / CampbellON Web Services Plugin / Release Notes #
 
 Release notes are available for the core TSTool product and plugin.
 The core software and plugins are maintained separately and may be updated at different times.
@@ -26,7 +26,8 @@ TSTool and Plugin Version Compatibility
 
 Release notes for specific versions are listed below, with repository issue number.
 
-*   [Version 1.0.6](#version-106)
+*   [Version 2.0.6](#version-200) - transition to CampbellON
+*   [Version 1.0.6](#version-106) - last Campbell Cloud version
 *   [Version 1.0.5](#version-105)
 *   [Version 1.0.4](#version-104)
 *   [Version 1.0.3](#version-103)
@@ -35,6 +36,19 @@ Release notes for specific versions are listed below, with repository issue numb
 *   [Version 1.0.0](#version-100)
 
 ----------
+
+## Version 2.0.0 ##
+
+**Feature release to transition to CampbellON API from Campbell Cloud.**
+
+*   ![change](change.png) [#12] Implement CampbellON API support:
+    +   Update to use the CampbellON API hosted at `https://campbellon.com`.
+    +   Update to handle changes in the API
+        (e.g., Campbell Cloud datastream included the asset and station identifier
+        whereas CampbellON datastream metadata includes the values).
+    +   Handle the `limit` and `offset` query parameters for paged output
+        (CampbellON limits are tighter than Campbell Cloud).
+    +   Inactive datastreams are not included in the time series list.
 
 ## Version 1.0.6 ##
 
@@ -46,7 +60,7 @@ Release notes for specific versions are listed below, with repository issue numb
 
 **Maintenance release to improve time zone handling and testing.**
 
-*   ![change](change.png) Update the [`ReadCampbellCloud`](../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command:
+*   ![change](change.png) Update the [`ReadCampbellCloud`](../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) command:
     +   Add the `IncludeNullData` parameter to control whether null data values are included in the output.
     +   Allow `DataType` to be specified with `${Property}`.
     +   Allow `Timezone` to be specified with `${Property}`.
@@ -55,7 +69,7 @@ Release notes for specific versions are listed below, with repository issue numb
 
 **Maintenance release to improve features for testing.**
 
-*   ![change](change.png) Update the [`ReadCampbellCloud`](../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command:
+*   ![change](change.png) Update the [`ReadCampbellCloud`](../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) command:
     +   Change the `IrregularInterval` parameter to `TimePrecision`.
         This allows aligning the data report times for comparison in tests.
     +   Add the `Units` parameter to set the time series units,
@@ -81,7 +95,7 @@ Release notes for specific versions are listed below, with repository issue numb
 *   ![change](change.png) Update the [`TSID`](../command-ref/TSID/TSID.md) command:
     +   Inserting `TSID` commands also inserts a comment above the command with descriptive information.
         This requires at least TSTool 15.2.0.
-*   ![change](change.png) Update the [`ReadCampbellCloud`](../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) command:
+*   ![change](change.png) Update the [`ReadCampbellCloud`](../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) command:
     +   Add `ReadTimeSeries` and `TimeSeriesCatalogTableID` parameters to allow reading a list of time series into a table.
     +   The `InputStart` and `InputEnd` time zone now defaults to the computer's time zone.
     +   The `Timezone`, which specifies the output time zone, now defaults to `UTC`.
@@ -92,5 +106,5 @@ Release notes for specific versions are listed below, with repository issue numb
 **Initial release.**
 
 *   ![new](new.png) Enable interactive browsing of Campbell Cloud web service time series (datastreams and related data).
-*   ![new](new.png) Enable [Campbell Cloud `TSID`](../command-ref/TSID/TSID.md) command support
-*   ![new](new.png) Enable the [`ReadCampbellCloud`](../command-ref/ReadCampbellCloud/ReadCampbellCloud.md) plugin command
+*   ![new](new.png) Enable [Campbell Cloud `TSID`](../command-ref/CampbellCloud/TSID/TSID.md) command support
+*   ![new](new.png) Enable the [`ReadCampbellCloud`](../command-ref/CampbellCloud/ReadCampbellCloud/ReadCampbellCloud.md) plugin command

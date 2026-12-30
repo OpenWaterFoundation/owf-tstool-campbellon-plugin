@@ -1,12 +1,12 @@
 #!/bin/bash
 #
-# Create the TSTool Campbell Cloud plugin product 'index.html' page on Amazon S3,
+# Create the TSTool CampbellON (formerly Campbell Cloud) plugin product 'index.html' page on Amazon S3,
 # which serves as the main download page for the product.
 # The installers that are listed are determined by listing the S3 bucket contents.
 # The following files are created on the S3 bucket:
 #
-# software.openwaterfoundation.org/tstool-campbellcloud-plugin/index.html
-# software.openwaterfoundation.org/tstool-campbellcloud-plugin/index.csv
+# software.openwaterfoundation.org/tstool-campbellon-plugin/index.html
+# software.openwaterfoundation.org/tstool-campbellon-plugin/index.csv
 #
 
 # Supporting functions, alphabetized.
@@ -44,6 +44,12 @@ checkOperatingSystem() {
 # - this is used to create the index.html
 #
 # 'aws ls' output similar to:
+#   2018-12-04 16:16:22          0 tstool-campbellon-plugin/
+#   2018-12-04 16:16:37          0 tstool-campbellon-plugin/2.0.0/
+#   2018-12-04 16:17:19   46281975 tstool-campbellon-plugin/2.0.0/tstool-campbellon-plugin-win-2.0.0-2201020304.zip
+#
+# Old files for Campbell Cloud are:
+#
 #   2018-12-04 16:16:22          0 tstool-campbellcloud-plugin/
 #   2018-12-04 16:16:37          0 tstool-campbellcloud-plugin/1.0.0/
 #   2018-12-04 16:17:19   46281975 tstool-campbellcloud-plugin/1.0.0/tstool-campbellcloud-plugin-win-1.0.0-2201020304.zip
@@ -58,16 +64,16 @@ createCatalogFile() {
   #{ set +x; } 2> /dev/null
   if [ ${errorCode} -ne 0 ]; then
     logError ""
-    logError "Error listing TSTool Campbell Cloud plugin download files to create catalog (maybe missing --aws-profile)?"
+    logError "Error listing TSTool CampbellON plugin download files to create catalog (maybe missing --aws-profile)?"
     exit 1
   fi
   # Pull out the installers available for all platforms since the catalog
   # is used to download to all platforms:
   # - search for tar.gz and zip files
-  tmpS3CatalogPath="/tmp/${USER}-tstool-campbellcloud-plugin-catalog-ls-installers.txt"
+  tmpS3CatalogPath="/tmp/${USER}-tstool-campbellon-plugin-catalog-ls-installers.txt"
   # Only list installers that match the current download filename specification.
-  cat ${tmpS3ListingPath} | grep -E 'tstool-campbellcloud-plugin.*.zip' > ${tmpS3CatalogPath}
-  logInfo "Available TSTool Campbell Cloud plugin installers:"
+  cat ${tmpS3ListingPath} | grep -E 'tstool-campbellon-plugin.*.zip' > ${tmpS3CatalogPath}
+  logInfo "Available TSTool CampbellON plugin installers:"
   cat ${tmpS3CatalogPath}
 }
 
@@ -77,7 +83,7 @@ createCatalogFile() {
 createIndexHtmlFiles() {
   # Create an index.html file for upload:
   # - include Google Analytics for OWF
-  indexHtmlTmpFile="/tmp/${USER}-tstool-campbellcloud-plugin-index.html"
+  indexHtmlTmpFile="/tmp/${USER}-tstool-campbellon-plugin-index.html"
   s3IndexHtmlUrl="${s3FolderUrl}/index.html"
   indexFaviconFile="OWF-Logo-Favicon-32x32.png"
   s3IndexFaviconUrl="${s3FolderUrl}/${indexFaviconFile}"
@@ -126,15 +132,16 @@ echo '
    }
 </style>
 
-<title>TSTool Campbell Cloud Plugin Downloads</title>
+<title>TSTool CampbellON Plugin Downloads</title>
 </head>' >> ${indexHtmlTmpFile}
 
 echo '
 <body>
-<h1>Open Water Foundation TSTool Campbell Cloud Plugin Software Downloads</h1>
+<h1>Open Water Foundation TSTool CampbellON Plugin Software Downloads</h1>
 <p>
-The TSTool Campbell Cloud Plugin software is available for Windows.
+The TSTool CampbellON Plugin software is available for Windows.
 The same installer can also be installed on Linux.
+The CampbellOn plugin replaces the older Campbell Cloud plugin.
 </p>
 <p>
 <ul>
@@ -144,9 +151,9 @@ The same installer can also be installed on Linux.
      <li> Use the TSTool <b>View / Datastores</b> menu to check the plugin version.</li>
      <li> Also check the plugin install files in the user'\''s <code>.tstool/NN/plugins</code> folder to check the plugin version.</li>
      </ul></li>
-     <li> See the latest <a href="https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/latest/doc-user/appendix-install/install/">TSTool Campbell Cloud Plugin installation documentation</a>
+     <li> See the latest <a href="https://software.openwaterfoundation.org/tstool-campbellon-plugin/latest/doc-user/appendix-install/install/">TSTool CampbellON Plugin installation documentation</a>
      for installation information (or follow a link below for specific version documentation).</li>
-<li>The TSTool Campbell Cloud Plugin requires that TSTool is also installed if not already installed:
+<li>The TSTool CampbellON Plugin requires that TSTool is also installed if not already installed:
     <ul>
     <li><a href="https://opencdss.state.co.us/tstool/">Download TSTool</a>.</li>
     </ul>
@@ -159,8 +166,8 @@ The same installer can also be installed on Linux.
 <p>The Windows version is the primary development version.</p>
 
 <ol>
-<li> Download a TSTool Campbell Cloud Plugin Windows installer (zip file) from below.</li>
-<li> Follow the latest <a href="https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/latest/doc-user/appendix-install/install/">installation instructions</a>
+<li> Download a TSTool CampbellON Plugin Windows installer (zip file) from below.</li>
+<li> Follow the latest <a href="https://software.openwaterfoundation.org/tstool-campbellon-plugin/latest/doc-user/appendix-install/install/">installation instructions</a>
 - see also similar documentation for the specific version.</li>
 </ol>' >> ${indexHtmlTmpFile}
 
@@ -168,7 +175,7 @@ The same installer can also be installed on Linux.
   createIndexHtmlFile_Table win
 
 echo '<h2>Linux Download</h2>
-<p>Linux versions of the TSTool Campbell Cloud Plugin are not actively developed.
+<p>Linux versions of the TSTool CampbellON Plugin are not actively developed.
 The Windows plugin can be installed on Linux.
 Contact OWF if additional help is needed.</p>
 
@@ -195,6 +202,10 @@ createIndexHtmlFile_Table() {
     # Use AWS list from catalog file for the index.html file download file list, with format like
     # the following (no space at beginning of the line):
     #
+    # 2018-12-04 16:17:19   46281975 tstool-campbellon-plugin/1.0.0/tstool-campbellon-plugin-win-1.0.0-2201020304.zip
+    #
+    # Old:
+    #
     # 2018-12-04 16:17:19   46281975 tstool-campbellcloud-plugin/1.0.0/tstool-campbellcloud-plugin-win-1.0.0-2201020304.zip
     #
     # Use awk below to print the line with single space between tokens.
@@ -217,25 +228,30 @@ createIndexHtmlFile_Table() {
         # Split the download file into parts to get other information.
         filenameSpecVersion = 1
         downloadFile=""                   # Only the filename part of the file.
-        downloadFileProduct=""            # The product name (e.g., TSTool Campbell Cloud Plugin).
+        downloadFileProduct=""            # The product name (e.g., TSTool CampbellON Plugin).
         downloadFileOs=""                 # Operating system.
-        downloadFileQgisVersion="NA"      # QGIS version.
         docUserUrl=""                     # User documentation URL.
         docDevUrl=""                      # Developer documentation URL.
         if ( filenameSpecVersion = 1 ) {
-          # Initial filename spec using format:  tstool-campbellcloud-plugin/1.0.0.dev/software/tstool-campbellcloud-plugin-1.0.0.dev-win-2201020304.zip
+          # Initial filename spec using format:
+          #    tstool-campbellon-plugin/2.0.0.dev/software/tstool-campbellon-plugin-2.0.0.dev-win-2201020304.zip
+          #  Old:
+          #    tstool-campbellcloud-plugin/1.0.0.dev/software/tstool-campbellcloud-plugin-1.0.0.dev-win-2201020304.zip
           downloadFile=downloadFilePathParts[4]
           # Split the download file into parts.
           split(downloadFile,downloadFileParts,"-")
-          #downloadFileProduct=downloadFileParts[1]
+          # Product can be one of:
+          # - 'campbellon'
+          # - 'campbellcloud'
+          downloadFileProductName=downloadFileParts[1]
           # Product is in multiple tokens so hard code.
-          downloadFileProduct="tstool-campbellcloud-plugin"
+          downloadFileProduct=sprintf("tstool-%s-plugin",downloadFileProductName)
           downloadFileVersion=downloadFileParts[4]
           downloadFileOs=downloadFileParts[5]
         }
         # Set the URL to the download file.
-        downloadFileUrl=sprintf("https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/%s/software/%s", downloadFileVersion, downloadFile)
-        product = "TSTool Campbell Cloud Plugin"
+        downloadFileUrl=sprintf("https://software.openwaterfoundation.org/tstool-%s-plugin/%s/software/%s", downloadFileProductName, downloadFileVersion, downloadFile)
+        product = "TSTool CampbellON Plugin"
         if ( downloadFileOs == "cyg" ) {
           downloadFileOs = "Cygwin"
         }
@@ -248,7 +264,7 @@ createIndexHtmlFile_Table() {
         # Documentation URLs are based on the software version.
         # Documentation links for development and user documentation are only shown if exist:
         # - the file returned by curl is actually the index.html file
-        docDevUrl=sprintf("https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/%s/doc-dev",downloadFileVersion)
+        docDevUrl=sprintf("https://software.openwaterfoundation.org/tstool-%s-plugin/%s/doc-dev",downloadFileProductName, downloadFileVersion)
         docDevCurl=sprintf("curl --insecure --output /dev/null --silent --head --fail \"%s\"",docDevUrl)
         returnStatus=system(docDevCurl)
         if ( returnStatus == 0 ) {
@@ -257,7 +273,7 @@ createIndexHtmlFile_Table() {
         else {
           docDevHtml=""
         }
-        docUserUrl=sprintf("https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/%s/doc-user",downloadFileVersion)
+        docUserUrl=sprintf("https://software.openwaterfoundation.org/tstool-%s-plugin/%s/doc-user",downloadFileProductName, downloadFileVersion)
         docDevCurl=sprintf("curl --insecure --output /dev/null --silent --head --fail \"%s\"",docUserUrl)
         returnStatus=system(docDevCurl)
         if ( returnStatus == 0 ) {
@@ -421,7 +437,7 @@ printUsage() {
   echoStderr ""
   echoStderr "Usage:  ${scriptName}"
   echoStderr ""
-  echoStderr "Create the software.openwaterfoundation.org/tstool-campbellcloud-plugin/index.html and related files."
+  echoStderr "Create the software.openwaterfoundation.org/tstool-campbellon-plugin/index.html and related files."
   echoStderr "This script can be run independent of a software installer upload."
   echoStderr "The installers that are listed in the index are those that exist on the S3 bucket."
   echoStderr ""
@@ -438,8 +454,8 @@ printVersion() {
   echoStderr ""
   echoStderr ${scriptName} ${scriptVersion} ${scriptVersionDate}
   echoStderr ""
-  echoStderr "TSTool Campbell Cloud Plugin"
-  echoStderr "Copyright 2025 Open Water Foundation."
+  echoStderr "TSTool CampbellON Plugin"
+  echoStderr "Copyright 2026 Open Water Foundation."
   echoStderr ""
   echoStderr "License GPLv3+:  GNU GPL version 3 or later"
   echoStderr ""
@@ -497,7 +513,7 @@ uploadIndexFiles() {
   # ===========================================================================
   # Step 1. Create and upload installer files
   #  - was done by 3-copy-gp-to-amazon.sh script and exist on S3
-  logInfo "Assuming that TSTool Campbell Cloud Plugin installer files were previously uploaded to S3."
+  logInfo "Assuming that TSTool CampbellON Plugin installer files were previously uploaded to S3."
 
   # ===========================================================================
   # Step 3. Upload the catalog file so download software can use:
@@ -511,7 +527,7 @@ uploadIndexFiles() {
     # { set +x; } 2> /dev/null
     if [ ${errorCode} -ne 0 ]; then
       logError ""
-      logError "Error uploading TSTool Campbell Cloud Plugin catalog file."
+      logError "Error uploading TSTool CampbellON Plugin catalog file."
       # Not fatal.
     fi
   else
@@ -586,7 +602,7 @@ uploadIndexFiles() {
   #            "Paths": {
   #                "Quantity": 1,
   #                "Items": [
-  #                    "/tstool-campbellcloud-plugin/index*"
+  #                    "/tstool-campbellon-plugin/index*"
   #                ]
   #            },
   #            "CallerReference": "cli-1670053115-235914"
@@ -598,13 +614,13 @@ uploadIndexFiles() {
   tmpFile=$(mktemp)
   logInfo "Invalidating files so that CloudFront will make new files available..."
   logInfo "  Save output to: ${tmpFile}"
-  #logInfo "Running: ${awsExe} cloudfront create-invalidation --distribution-id \"${cloudFrontDistributionId}\" --paths '/tstool-campbellcloud-plugin/index.html*' --output json --profile \"${awsProfile}\""
+  #logInfo "Running: ${awsExe} cloudfront create-invalidation --distribution-id \"${cloudFrontDistributionId}\" --paths '/tstool-campbellon-plugin/index.html*' --output json --profile \"${awsProfile}\""
   if [ "${operatingSystem}" = "mingw" ]; then
     # The following is needed to avoid MinGW mangling the paths, just in case a path without * is used:
     # - tried to use a variable for the prefix but that did not work
-    MSYS_NO_PATHCONV=1 ${awsExe} cloudfront create-invalidation --distribution-id "${cloudFrontDistributionId}" --paths '/tstool-campbellcloud-plugin/index.html' '/tstool-campbellcloud-plugin/' '/tstool-campbellcloud-plugin' "/tstool-campbellcloud-plugin/${indexFaviconFile}" --output json --profile "${awsProfile}" | tee ${tmpFile}
+    MSYS_NO_PATHCONV=1 ${awsExe} cloudfront create-invalidation --distribution-id "${cloudFrontDistributionId}" --paths '/tstool-campbellon-plugin/index.html' '/tstool-campbellon-plugin/' '/tstool-campbellon-plugin' "/tstool-campbellon-plugin/${indexFaviconFile}" --output json --profile "${awsProfile}" | tee ${tmpFile}
   else
-    ${awsExe} cloudfront create-invalidation --distribution-id "${cloudFrontDistributionId}" --paths '/tstool-campbellcloud-plugin/index.html' '/tstool-campbellcloud-plugin/' '/tstool-campbellcloud-plugin' "/tstool-campbellcloud-plugin/${indexFaviconFile}" --output json --profile "${awsProfile}" | tee ${tmpFile}
+    ${awsExe} cloudfront create-invalidation --distribution-id "${cloudFrontDistributionId}" --paths '/tstool-campbellon-plugin/index.html' '/tstool-campbellon-plugin/' '/tstool-campbellon-plugin' "/tstool-campbellon-plugin/${indexFaviconFile}" --output json --profile "${awsProfile}" | tee ${tmpFile}
   fi
   errorCode=${PIPESTATUS[0]}
   if [ ${errorCode} -ne 0 ]; then
@@ -708,8 +724,8 @@ dryrun=""
 doUpload="yes"
 
 # Root AWS S3 location where files are to be uploaded.
-s3FolderUrl="s3://software.openwaterfoundation.org/tstool-campbellcloud-plugin"
-gpDownloadUrl="https://software.openwaterfoundation.org/tstool-campbellcloud-plugin"
+s3FolderUrl="s3://software.openwaterfoundation.org/tstool-campbellon-plugin"
+gpDownloadUrl="https://software.openwaterfoundation.org/tstool-campbellon-plugin"
 
 # Parse the command line.
 parseCommandLine "$@"
@@ -727,7 +743,7 @@ getUserLogin
 # File that contains output of `aws ls`, used to create catalog:
 # - user ID is used to help create more unique temporary files
 user=""
-tmpS3ListingPath="/tmp/${USER}-tstool-campbellcloud-plugin-catalog-ls.txt"
+tmpS3ListingPath="/tmp/${USER}-tstool-campbellon-plugin-catalog-ls.txt"
 
 # Create a list of available installers
 createCatalogFile

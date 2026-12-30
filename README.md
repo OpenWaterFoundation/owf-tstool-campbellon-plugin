@@ -1,19 +1,19 @@
-# owf-tstool-campbellcloud-plugin #
+# owf-tstool-campbellon-plugin #
 
-**This software is under development.**
-
-This repository contains the Open Water Foundation TSTool Campbell Cloud web services plugin.
-This plugin can be installed to enable commands that integrate TSTool with Campbell Cloud web services,
+This repository contains the Open Water Foundation TSTool CampbellON
+(formerly Campbell Cloud and `owf-tstool-campbellcloud-plugin`) web services plugin.
+This plugin can be installed to enable commands that integrate TSTool with CampbellON web services,
 
 TSTool is part of [Colorado's Decision Support Systems (CDSS)](https://www.colorado.gov/cdss).
 See the following online resources:
 
-*   [TSTool Campbell Cloud Plugin download page](https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/)
-*   [TSTool Campbell Cloud Plugin Documentation](https://software.openwaterfoundation.org/tstool-campbellcloud-plugin/latest/doc-user/)
+*   [TSTool CampbellON Plugin download page](https://software.openwaterfoundation.org/tstool-campbellon-plugin/)
+*   [TSTool CampbellON Plugin Documentation](https://software.openwaterfoundation.org/tstool-campbellon-plugin/latest/doc-user/)
 *   [TSTool User Documentation](https://opencdss.state.co.us/tstool/latest/doc-user/)
 *   [TSTool Developer Documentation](https://opencdss.state.co.us/tstool/latest/doc-dev/)
-*   Campbell Cloud API Documentation:
-    +   [Campbell Cloud API Documentation (1.0.0)](https://us-west-2.campbell-cloud.com/api/v1/docs/)
+*   CampbellON API Documentation:
+    +   [CampbellON API Reference](https://campbellon.com/docs/)
+    +   [Campbell Cloud API Documentation (1.0.0)](https://us-west-2.campbell-cloud.com/api/v1/docs/) - **for previous Campbell Cloud**
 
 See the following sections in this page:
 
@@ -33,26 +33,35 @@ See the following sections in this page:
 The following are the main folders and files in this repository, listed alphabetically.
 
 ```
-C:\Users\user\                               User's files on windows.
-/c/Users/user/                               User's files in Git bash.
-  cdss-dev/                                  Recommended folder for CDSS product development.
-    TSTool/                                  Recommended folder for TSTool development.
-      git-repos/                             Recommended folder for TSTool product repositories.
-        owf-tstool-campbellcloud-plugin/    Repository working files.
-          .gitattributes                     Git configuration file for repository.
-          .gitignore                         Git configuration file for repository.
-          build-util/                        Utilities used in the build process.
-          dist/                              Folder containing software installers.
-          doc-init/                          Documentation explaining how the project was initialized.
-          doc-user-mkdocs-project/           MkDocs project for user documentation.
-          owf-tstool-campbellcloud-plugin/   Maven project source code and supporting files.
-            .classpath                       Eclipse configuration file.
-            .project                         Eclipse configuration file.
-            .settings/                       Eclipse settings for developer.
-            src/                             Plugin source code.
-            target/                          Compiled code.
-          README.md                          This file.
-          test/                              End to end tests for commands.
+C:\Users\user\                           User's files on windows.
+/c/Users/user/                           User's files in Git bash.
+  cdss-dev/                              Recommended folder for CDSS product development.
+    TSTool/                              Recommended folder for TSTool development.
+      git-repos/                         Recommended folder for TSTool product repositories.
+        owf-tstool-campbellon-plugin/    Repository working files.
+          .gitattributes                 Git configuration file for repository.
+          .gitignore                     Git configuration file for repository.
+          build-util/                    Utilities used in the build process.
+          dist/                          Folder containing software installers.
+          doc-init/                      Documentation explaining how the project was initialized.
+          doc-user-mkdocs-project/       MkDocs project for user documentation.
+          owf-tstool-campbellon-plugin/  Maven project source code and supporting files.
+            .classpath                   configuration file.
+            .project                     Eclipse configuration file.
+            .settings/                   Eclipse settings for developer.
+            src/                         Plugin source code.
+              main/
+                java/
+                  */                     Package path.
+                    commands/            Code for TSTool commands.
+                    dao/                 Data access objects (DAO) - interact with REST API.
+                    datastore/           Datastore code (includes DAO functinality using datastore design).
+                    dto/                 Data transfer objects (DTO) - store REST API output.
+                    ui/                  User interface code.
+                    util/                Utility code.
+            target/                      Compiled code.
+          README.md                      This file.
+          test/                          End to end tests for commands.
 ```
 
 ## Repository Dependencies ##
@@ -68,37 +77,39 @@ Additionally, the following table lists Eclipse project dependencies that are no
 
 ## Adding to TSTool Eclipse Workspace ##
 
-This section explains how to add the TSTool Campbell Cloud plugin to the TSTool core development environment.
+This section explains how to add the TSTool CampbellON plugin to the TSTool core development environment.
 
 The Maven project was initially created as described in the [initialization README](doc-init/README.md).
 
 1.  If not already installed, install the
     [Maven command line tools](https://maven.apache.org/install),
-    which are used by scripts outside of Eclipse's built-in Maven tools.
-    Copy the unzipped file to `C:\Program Files\Maven\apache-maven-3.8.6` (or similar).
+    which are used by `build-util` scripts outside of Eclipse's built-in Maven tools.
+    Copy the unzipped files to `C:\Program Files\Maven\apache-maven-3.8.6` (or similar).
 2.  Start by setting up TSTool according to the
     [TSTool documentation for developers](https://opencdss.state.co.us/tstool/latest/doc-dev/).
 3.  Clone this repository similar to other TSTool repositories.
 4.  In Eclipse, use the ***File / Import...*** menu to display the ***Import*** dialog.
 5.  Select the ***Maven / Existing Maven Projects*** choice and then ***Next***.
-6.  Browse to the `cdss-dev/TSTool/git-repos/owf-tstool-campbellcloud-plugin/owf-tstool-campbellcloud-plugin` folder
+6.  Browse to the `cdss-dev/TSTool/git-repos/owf-tstool-campbellon-plugin/owf-tstool-campbellon-plugin` folder
     and ***Select Folder***.
     The folders are redundant because one is for the repository and one is the Maven project.
 7.  The ***Maven Projects*** dialog will be shown with the `pom.xml` file selected for this repository.
     Press ***Finish***.
 8.  The project will be shown in the ***Package Explorer*** and ***Project Explorer*** views,
     with errors indicated because dependencies have not been configured.
-9.  Right click on `owf-tstool-campbellcloud-plugin` in ***Package Explorer*** or ***Project Explorer***
+9.  Right click on `owf-tstool-campbellon-plugin` in ***Package Explorer*** or ***Project Explorer***
     and select ***Build Path / Configure Build Path***.
     The Jar file and Maven libraries will already be selected from the project configuration file.
     In the ***Projects*** tab, the project dependencies should also be configured.
 10. The project may have compile errors, for example because Eclipse is trying to use an older version of Java
-    compliance by default, which is incompatible with current code..
-    Right click on the project and select ***Properties***.
-    The select ***Java Compiler***.
-    If necessary, uncheck the ***Enable project specific settings***
-    and press ***Apply and Close***.
-    This will cause the project to use the workspace configuration consistent with the core software.
+    compliance by default, which is incompatible with current code.
+    1.  Right click on the project and select ***Properties***.
+        The select ***Java Compiler***.
+        If necessary, uncheck the ***Enable project specific settings***
+        and press ***Apply***.
+        This will cause the project to use the workspace configuration consistent with the core software.
+    2.  To fix dependencies, click on the ***Projects*** tab and make sure that the
+        `cdss-lib-common-java` and `cdss-lib-processor-ts` projects are selected.
 11. Remember to run the `build-util/0-create-plugin-jar.bash` script after the initial compile
     and other code changes, which will build and copy the plugin Jar file to the user's TSTool files.
     Then when TSTool is run from Eclipse, the plugins will be found in the normal location and will be loaded for testing.
@@ -109,7 +120,7 @@ Plugin Eclipse projects are not part of the "built in" TSTool code.
 During development, plugins are handled as follows:
 
 1.  Eclipse project:
-    1.  The `owf-tstool-campbellcloud-plugin` repository is added as a Maven project.
+    1.  The `owf-tstool-campbellon-plugin` repository is added as a Maven project.
     2.  The project's build path is configured to use appropriate Maven dependencies (currently none),
         and other TSTool projects, such as `cdss-lib-common-java`.
 2.  Plugin jar file:
@@ -117,7 +128,7 @@ During development, plugins are handled as follows:
         In other words, plugins are handled as per the production code.
     2.  Therefore, run the `build-util/0-create-plugin-jar.bash` script to create the
         plugin `jar` file in the user's `.tstool/NN/plugins` folder in order to test the plugin.
-    3.  The above script relies on the `owf-tstool-campbellcloud-plugin/src/main/resources/META-INF/MANIFEST.MF`
+    3.  The above script relies on the `owf-tstool-campbellon-plugin/src/main/resources/META-INF/MANIFEST.MF`
         file to provide information about the plugin to TSTool,
         including the list of plugin commands and third-party `jar` files that are used by the plugin.
 
@@ -127,7 +138,7 @@ The plugin is currently distributed on Windows using a zip file,
 using the following procedure:
 
 1.  Update the version:
-    1.  Update the `src/main/java/owf-tstool-campbellcloud-plugin/org/openwaterfoundation/tstool/plugin/campbellcloud/PluginMeta.java` source file.
+    1.  Update the `src/main/java/owf-tstool-campbellon-plugin/org/openwaterfoundation/tstool/plugin/campbellon/PluginMeta.java` source file.
     2.  The version is extracted by scripts below to use in the documentation location and zip file name,
         which results in versioned installers being listed in the product landing page.
 2.  Update the documentation:

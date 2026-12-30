@@ -1,30 +1,38 @@
-# Setting up the Campbell Cloud Plugin
+# Setting up the CampbellON Plugin
 
-This documentation explains how to initialize the TSTool Campbell Cloud plugin.
+This documentation explains how to initialize the TSTool CampbellON plugin repository at the start of development.
 This is typically only done once during initial setup,
 and then the repository can be added to the TSTool Eclipse workspace using the instructions in the
 main repository [`README.md`](../README.md) file.
 
+The Campbell Cloud product was renamed to CampbellON in 2026.
+See the [original Campbell Cloud documentation](../doc-init-campbellcloud/README.md).
+The original `owf-tstool-campbellcloud-plugin` repository was
+renamed to `owf-tstool-campbellon-plugin` and the documentation was updated
+as if the CampbellON plugin was the original product.
+
 ## Initialize the Repository ##
 
-Create the GitHub public repository `owf-tstool-campbellcloud-plugin`.
-Note that there are multiple Git management systems available.
-This plugin is specific to the Campbell Cloud API.
+Create the GitHub public repository `owf-tstool-campbellon-plugin`
+(after the initial Campbell Cloud repository creation,
+the `owf-tstool-campbellcloud-plugin` repository was renamed `owf-tstool-campbellon-plugin`).
+This plugin is specific to the CampbellON API.
 The [Campbell Scientific](https://www.campbellsci.com/) company,
-which provides Campbell Cloud, also has other products and APIs.
+which provides CampbellON, also has other products and APIs.
 
 Clone to the `TSTool/git-repos` folder on the computer.
 
 Copy the `README.md`, `.gitignore`, `.gitattributes`, and `build-util/` files from the `owf-tstool-bitbucket-plugin` repository.
-Update the `README.md` and `build-util/` files to replace Bitbucket/bitbucket with Campbell Cloud/campbellcloud references.
+Update the `README.md` and `build-util/` files to replace Bitbucket/bitbucket with Campbell Cloud/campbellon references.
 
 ## Add Maven Project to Eclipse ##
 
 Start the TSTool Eclipse environment by running the `cdss-app-tstool-main/build-util/run-eclipse-win64.cmd` command file
 from a Windows command shell.
 
-Use the Eclipse ***File / New / Project... / Maven / Maven Project***.  Specify information as shown in the following image.
-Redundant `owf-tstool-campbellcloud-plugin` folders are used, one for the Git repository folder working files,
+Use the Eclipse ***File / New / Project... / Maven / Maven Project***.
+Specify information as shown in the following image.
+Redundant `owf-tstool-campbellon-plugin` folders are used, one for the Git repository folder working files,
 and one for the Maven project with source files.
 Create the new folder using the selector dialog if it does not exist.
 This allows other top-level folders to be created in the repository to separate major development files, including documentation and tests.

@@ -30,7 +30,7 @@ repoFolder=$(dirname ${scriptFolder})
 gitReposFolder=$(dirname ${repoFolder})
 
 # Main repository.
-mainRepo="owf-tstool-campbellcloud-plugin"
+mainRepo="owf-tstool-campbellon-plugin"
 
 # Get the parent folder for all repositories.
 repoFolder=$(dirname ${scriptFolder})
